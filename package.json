@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "demo:firefox": "npx playwright test --config=config/test.playwright.config.ts tests/functional/product.spec.ts --headed",
-    "login:e2e": "npx playwright test --config=config/test.playwright.config.ts tests/e2e/login.e2e.spec.ts --headed",
+    "login:e2e": "npx playwright test --config=config/test.playwright.config.ts tests/e2e/login.e2e.spec.ts",
     "login": "npx playwright test --grep smoke --config=config/test.playwright.config.ts --project=chromium --headed"
   },
   "keywords": [],
