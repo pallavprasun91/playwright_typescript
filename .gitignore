@@ -10,6 +10,7 @@ node_modules/
 /debug
 logs/
 allure-reports/
+allure-results/
 tests-examples/
 example.*
 *.log
