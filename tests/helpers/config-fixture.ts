@@ -8,10 +8,13 @@ export type EnvConfig={
     dbConfig:{};
 };
 
-export const test=base.extend<EnvConfig>({
-    envName:["test",{option:true}],
-    appURL:["",{option:true}],
-    katalonURL:["",{option:true}],
-    nopCommerceURL:["",{option:true}],
-    dbConfig:[{},{option:true}]
+export const test=base.extend<{}, EnvConfig & {envConfig: EnvConfig}>({
+    envName:["test",{option:true,scope:"worker"}],
+    appURL:["",{option:true,scope:"worker"}],
+    katalonURL:["",{option:true,scope:"worker"}],
+    nopCommerceURL:["",{option:true,scope:"worker"}],
+    dbConfig:[{},{option:true,scope:"worker"}],
+    envConfig: [async ({envName, appURL, katalonURL, nopCommerceURL, dbConfig}, use) => {
+        await use({envName, appURL, katalonURL, nopCommerceURL, dbConfig});
+    }, {scope:"worker"}]
 });

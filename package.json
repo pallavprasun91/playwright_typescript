@@ -4,10 +4,11 @@
   "description": "Playwright end to end test in typescript",
   "main": "index.js",
   "scripts": {
+    "build": "tsc --noEmit",
     "demo:firefox": "npx playwright test --config=config/test.playwright.config.ts tests/functional/product.spec.ts --headed",
     "login:e2e": "npx playwright test --config=config/test.playwright.config.ts tests/e2e/login.e2e.spec.ts",
-    "login": "npx playwright test --grep smoke --config=config/test.playwright.config.ts --project=chromium --headed",
-    "build": "tsc --noEmit"
+    "login:katalon:e2e": "npx playwright test --config=config/test.playwright.config.ts tests/e2e/login.e2e.katalon.spec.ts --headed",
+    "login": "npx playwright test --grep smoke --config=config/test.playwright.config.ts --project=chromium --headed"
   },
   "keywords": [],
   "author": "",
