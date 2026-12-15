@@ -18,7 +18,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npm run login:e2e
+      run: npm run login:katalon:e2e
     - uses: actions/upload-artifact@v7
       if: ${{ !cancelled() }}
       with:
