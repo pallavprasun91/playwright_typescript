@@ -18,7 +18,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npm run login:katalon:e2e
+      run: npm run login:katalon:e2e:ci
       env:
         RUNNER: CI
         USERNAME_Katalon: ${{ secrets.USERNAME_KATALON }}
